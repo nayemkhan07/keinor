@@ -1,14 +1,26 @@
+
 "use client";
 
 import Navbar from "@/components/header";
 import { useCart } from "@/Context/CartContext";
 import { useRouter } from "next/navigation";
 
+interface CartItem {
+    id: string | number;
+    name: string;
+    price: number;
+    quantity: number;
+    image?: string;
+}
+
 export default function CheckoutPage() {
-    const { cartItems } = useCart();
+    const { cartItems } = useCart() as {
+        cartItems: CartItem[];
+    };
 
     const total = cartItems.reduce(
-        (sum, item) => sum + item.price * item.quantity,
+        (sum: number, item: CartItem) =>
+            sum + item.price * item.quantity,
         0
     );
 
@@ -17,6 +29,7 @@ export default function CheckoutPage() {
     const LinkPlaceOrder = () => {
         router.push("/OrderConfirmation");
     };
+
     return (
         <>
             <Navbar />
@@ -25,8 +38,8 @@ export default function CheckoutPage() {
                 <h1 className="text-3xl font-bold mb-8">
                     Checkout
                 </h1>
-                <div className="flex items-start gap-20">
 
+                <div className="flex items-start gap-20">
                     <div className="space-y-4">
                         <input
                             type="text"
@@ -47,12 +60,12 @@ export default function CheckoutPage() {
                         />
                     </div>
 
-                    <div className="">
+                    <div>
                         <h2 className="text-xl font-semibold mb-4">
                             Order Summary
                         </h2>
 
-                        {cartItems.map((item) => (
+                        {cartItems.map((item: CartItem) => (
                             <div
                                 key={item.id}
                                 className="flex justify-between py-2 border-b"
@@ -74,7 +87,8 @@ export default function CheckoutPage() {
 
                         <button
                             onClick={LinkPlaceOrder}
-                            className="w-full mt-6 bg-green-950 text-white py-3 rounded-lg">
+                            className="w-full mt-6 bg-green-950 text-white py-3 rounded-lg"
+                        >
                             Place Order
                         </button>
                     </div>

@@ -1,16 +1,16 @@
+
 "use client";
 
+import { Suspense } from "react";
 import Navbar from "@/components/header";
 import ProductCard from "@/components/AllItem";
 import Footer from "@/components/Footer";
 import { useSearchParams } from "next/navigation";
 import { products } from "@/app/Data/Product";
 
-export default function AllProduct() {
+function AllProductContent() {
     const searchParams = useSearchParams();
     const selectedCategory = searchParams.get("category");
-
-
 
     const filteredProducts = selectedCategory
         ? products.filter(
@@ -32,7 +32,7 @@ export default function AllProduct() {
             <div>
                 <h2 className="mt-10 text-center text-4xl font-medium">
                     {selectedCategory
-                        ? categoryNames[selectedCategory]
+                        ? categoryNames[selectedCategory] || "All Products"
                         : "All Products"}
                 </h2>
 
@@ -50,5 +50,19 @@ export default function AllProduct() {
 
             <Footer />
         </>
+    );
+}
+
+export default function AllProduct() {
+    return (
+        <Suspense
+            fallback={
+                <div className="py-20 text-center">
+                    Loading products...
+                </div>
+            }
+        >
+            <AllProductContent />
+        </Suspense>
     );
 }

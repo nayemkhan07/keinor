@@ -1,13 +1,13 @@
-export default function Button({ className = "", children, onClick }) {
-    return (
-        <button
-            onClick={onClick}
-            className={`px-6 py-3 text-white bg-green-950 rounded-xl transition-transform duration-300 hover:scale-105 hover:cursor-pointer ${className}`}>
+// export default function Button({ className = "", children, onClick }) {
+//     return (
+//         <button
+//             onClick={onClick}
+//             className={`px-6 py-3 text-white bg-green-950 rounded-xl transition-transform duration-300 hover:scale-105 hover:cursor-pointer ${className}`}>
 
-            {children}
-        </button>
-    )
-}
+//             {children}
+//         </button>
+//     )
+// }
 
 // organize way like professional coder
 
@@ -37,3 +37,23 @@ export default function Button({ className = "", children, onClick }) {
 //         </button>
 //     );
 // }
+
+
+
+
+
+export default function Button({
+    className = "",
+    children,
+    onClick = undefined,
+}) {
+    return (
+        <button
+            onClick={onClick}
+            className={`px-6 py-3 text-white bg-green-950 rounded-xl transition-transform duration-300 hover:scale-105 hover:cursor-pointer ${className}`}
+        >
+            {children}
+        </button>
+    );
+}
+
