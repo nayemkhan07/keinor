@@ -2,14 +2,34 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import CartDrawer from "./CartDrawer";
 import { useCart } from "@/Context/CartContext";
 
 export default function Navbar() {
-
     const [isCartOpen, setIsCartOpen] = useState(false);
+    const [isScrolled, setIsScrolled] = useState(false);
+
     const { cartItems } = useCart();
+    const pathname = usePathname();
+
+    const isHomeTop = pathname === "/" && !isScrolled;
+
+    // Handle Scroll
+    useEffect(() => {
+        const handleScroll = () => {
+            setIsScrolled(window.scrollY > 20);
+        };
+
+        handleScroll();
+
+        window.addEventListener("scroll", handleScroll);
+
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+        };
+    }, []);
 
     let navItem = [
         {
@@ -35,17 +55,30 @@ export default function Navbar() {
     ];
 
     return (
-        <nav className="sticky top-0 z-50 bg-[#F5F1E8]">
-
+        <nav
+            className={`z-50 w-full transition-all duration-300 ${pathname === "/"
+                ? `fixed top-0 left-0 ${isScrolled
+                    ? "bg-[#F5F1E8] shadow-sm"
+                    : "bg-transparent"
+                }`
+                : "sticky top-0 bg-[#F5F1E8] shadow-sm"
+                }`}
+        >
             <div className="flex justify-between mx-auto max-w-6xl py-4">
 
                 {/* Logo */}
-                <h2 className="text-2xl font-medium text-green-950">
+                <h2
+                    className={`text-2xl font-medium transition-colors duration-300 ${isHomeTop ? "text-white" : "text-green-950"
+                        }`}
+                >
                     KEINOR
                 </h2>
 
                 {/* Navigation Links */}
-                <ul className="flex items-center gap-6 text-green-950">
+                <ul
+                    className={`flex items-center gap-6 transition-colors duration-300 ${isHomeTop ? "text-white" : "text-green-950"
+                        }`}
+                >
                     {navItem.map((el) => (
                         <li key={el.id}>
                             <Link
@@ -55,10 +88,9 @@ export default function Navbar() {
                                 {el.title}
 
                                 <span
-                                    className="absolute bottom-0 left-0 h-[2px] w-0
-                                    bg-green-950
-                                    transition-all duration-300
-                                    group-hover:w-full"
+                                    className={`absolute bottom-0 left-0 h-[2px] w-0
+                                    transition-all duration-300 group-hover:w-full
+                                    ${isHomeTop ? "bg-white" : "bg-green-950"}`}
                                 ></span>
                             </Link>
                         </li>
@@ -75,7 +107,8 @@ export default function Navbar() {
                         viewBox="0 0 24 24"
                         strokeWidth="1.5"
                         stroke="currentColor"
-                        className="hover:cursor-pointer h-6 w-6"
+                        className={`hover:cursor-pointer h-6 w-6 transition-colors duration-300 ${isHomeTop ? "text-white" : "text-green-950"
+                            }`}
                     >
                         <path
                             strokeLinecap="round"
@@ -98,15 +131,16 @@ export default function Navbar() {
                             viewBox="0 0 24 24"
                             strokeWidth="1.5"
                             stroke="currentColor"
-                            className="h-6 w-6 text-green-950 hover:cursor-pointer"
+                            className={`h-6 w-6 hover:cursor-pointer transition-colors duration-300 ${isHomeTop ? "text-white" : "text-green-950"
+                                }`}
                         >
                             <path
                                 strokeLinecap="round"
                                 strokeLinejoin="round"
                                 d="M2.25 3h1.386c.51 0
                                 .955.343 1.087.835l.383
-                                1.437M7.5 14.25a3 3 0 0
-                                0-3 3h15.75m-12.75-3h11.218
+                                1.437M7.5 14.25a3 3 0
+                                0 0-3 3h15.75m-12.75-3h11.218
                                 c1.121-2.3 2.1-4.684
                                 2.924-7.138a60.114 60.114
                                 0 0 0-16.536-1.84M7.5
@@ -130,7 +164,6 @@ export default function Navbar() {
                             </span>
                         )}
                     </button>
-
                 </div>
             </div>
 
@@ -139,7 +172,6 @@ export default function Navbar() {
                 isOpen={isCartOpen}
                 onClose={() => setIsCartOpen(false)}
             />
-
         </nav>
     );
 }
